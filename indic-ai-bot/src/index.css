@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0f1e;
+  --bg-soft: #0e1630;
+  --panel: rgba(11, 18, 36, 0.72);
+  --panel-strong: rgba(14, 22, 48, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e7eefc;
+  --muted: #93a4c3;
+  --cyan: #00f5ff;
+  --magenta: #ff2d78;
+  --green: #25d366;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(0, 245, 255, 0.11), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 45, 120, 0.12), transparent 24%),
+    linear-gradient(180deg, #0a0f1e 0%, #08111d 40%, #050815 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(0, 245, 255, 0.25);
+  color: #fff;
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_20px_70px_rgba(0,0,0,0.28)];
+  }
+
+  .glass-surface {
+    @apply border border-white/10 bg-slate-950/55 backdrop-blur-xl;
+  }
+
+  .label-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium tracking-[0.18em] text-slate-300 uppercase;
+  }
+
+  .input-shell {
+    @apply w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-50;
+  }
+
+  .section-copy {
+    @apply text-sm leading-6 text-slate-400;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply bg-white/10 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)];
+  }
+}
